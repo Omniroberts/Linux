@@ -1,0 +1,135 @@
+🔥 LEVEL 2 — Real Linux Navigation (Pentest Mode)
+1. View hidden files
+ls -la
+
+
+Practice:
+
+go into /etc
+
+list everything
+
+spot interesting files (passwd, shadow, hosts)
+
+2. Print file contents
+cat filename
+
+
+Try:
+
+cat /etc/hostname
+cat /etc/issue
+
+3. View file with paging (scrollable)
+less file
+
+
+Try:
+
+less /etc/passwd
+
+4. Search inside a file
+grep "word" filename
+
+
+Try:
+
+grep "root" /etc/passwd
+
+5. Find files anywhere
+find / -name filename 2>/dev/null
+
+
+Try:
+
+find / -name *.conf 2>/dev/null
+
+6. Find text inside many files
+grep -R "password" /etc 2>/dev/null
+
+7. Check who you are
+whoami
+
+8. Check system info
+uname -a
+
+9. Check running processes
+ps aux
+
+10. Check CPU + memory usage
+top
+
+
+or
+
+htop
+
+🔥 LEVEL 3 — Pentesting Linux Skills (ACTIVE PRACTICE)
+
+These commands help you enumerate a system during a pentest.
+
+1. Show open ports
+ss -tulpn
+
+2. Show network connections
+ss -ant
+
+3. Show kernel + OS version
+cat /etc/*release
+
+4. Show system users
+cat /etc/passwd
+
+5. Show groups
+cat /etc/group
+
+6. Show sudo privileges
+sudo -l
+
+7. Check file permissions
+ls -l
+
+8. Check permissions recursively
+ls -lR
+
+9. Show environment variables
+env
+
+10. Look for writable directories
+find / -writable -type d 2>/dev/null
+
+🌈 🔥 PRACTICE SCENARIOS – DO THESE and I’ll CHECK YOUR WORK
+Scenario 1 — Find where “shadow” is stored
+
+Commands:
+
+find / -name shadow 2>/dev/null
+
+Scenario 2 — Check what users exist
+
+Commands:
+
+cat /etc/passwd
+
+Scenario 3 — Find any file containing “key”
+
+Commands:
+
+grep -R "key" / 2>/dev/null
+
+Scenario 4 — Check for open ports
+
+Commands:
+
+ss -tulpn
+
+Scenario 5 — Move around the filesystem
+
+Try:
+
+cd /
+ls -la
+cd var
+ls -la
+cd log
+ls -la
